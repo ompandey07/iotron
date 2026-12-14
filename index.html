@@ -466,6 +466,28 @@
       display: block
     }
 
+    #menu .credit {
+      margin: 0 auto;
+      color: #8b949e;
+      font-size: 12px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center
+    }
+
+    #menu .credit a {
+      color: #58a6ff;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    #menu .credit a:hover {
+      text-decoration: underline
+    }
+
     header {
       flex-wrap: wrap;
       gap: 0;
@@ -1133,7 +1155,7 @@
     };
     Object.assign(CMD, { snap: ['Snap to grid', 'grid-3x3', '', () => { snapOn = !snapOn; $('bar').textContent = 'Snap to grid ' + (snapOn ? 'on' : 'off') }], big: ['Larger code text', 'a-arrow-up', '', () => setFont(font + 1)], small: ['Smaller code text', 'a-arrow-down', '', () => setFont(font - 1)], copy: ['Copy code', 'copy', '', () => navigator.clipboard.writeText($('code').value).then(() => $('bar').textContent = 'Code copied', () => log('Copy failed. Select the code and press Ctrl+C.'))], clear: ['Clear serial monitor', 'eraser', '', () => serial = ''] });
     const items = ids => ids.split(' ').map(i => `<button data-cmd="${i}"><i data-lucide="${CMD[i][1]}"></i>${CMD[i][0]}<kbd>${CMD[i][2]}</kbd></button>`).join('');
-    $('menu').innerHTML = '<b class="brand"><img src="Logo.png" alt="IoTron logo"><span>IoTron</span></b>' + Object.entries({ File: 'new imp exp', Edit: 'undo dup del', Simulate: 'run stop rst', View: 'zi zo fit snap big small clear', Help: 'help' }).map(([n, i]) => `<details name="m"><summary>${n}</summary><div class="pop">${items(i)}</div></details>`).join('');
+    $('menu').innerHTML = '<b class="brand"><img src="Logo.png" alt="IoTron logo"><span>IoTron</span></b>' + Object.entries({ File: 'new imp exp', Edit: 'undo dup del', Simulate: 'run stop rst', View: 'zi zo fit snap big small clear', Help: 'help' }).map(([n, i]) => `<details name="m"><summary>${n}</summary><div class="pop">${items(i)}</div></details>`).join('') + '<span class="credit"><a href="https://omkumarpandey.com.np/" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2"></i>Om Pandey</a></span>';
     addEventListener('click', e => { const c = e.target.closest('[data-cmd]'); if (c) CMD[c.dataset.cmd][3](); $('ctx').hidden = true; document.querySelectorAll('#menu details').forEach(d => { if (c || !d.contains(e.target)) d.open = false }); window.lucide?.createIcons() });
     $('bench').oncontextmenu = e => { e.preventDefault(); drag = null; const g = e.target.closest('[data-part]'), w = e.target.dataset.wire; sel = g ? P.find(q => q.id == g.dataset.part) : w ? W[w] : null; const m = $('ctx'); m.innerHTML = items(sel ? (sel.t ? 'dup del' : 'del') : 'undo fit new'); m.hidden = false; m.style.left = Math.min(e.clientX, innerWidth - 210) + 'px'; m.style.top = Math.min(e.clientY, innerHeight - 130) + 'px'; window.lucide?.createIcons() };
     addEventListener('keydown', e => { const k = e.key.toLowerCase(), text = /TEXTAREA|INPUT/.test(e.target.tagName), m = e.ctrlKey || e.metaKey, id = m ? { enter: 'run', s: 'exp', o: 'imp', z: text ? 0 : 'undo', d: 'dup' }[k] : k == 'escape' ? 'stop' : 0; if (id) { e.preventDefault(); CMD[id][3]() } });
